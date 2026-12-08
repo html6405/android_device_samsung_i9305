@@ -20,6 +20,11 @@
 -include device/samsung/smdk4412-common/BoardCommonConfig.mk
 -include device/samsung/smdk4412-qcom-common/BoardCommonConfig.mk
 
+# First-stage RADIO and late TOMBSTONES mounts need real mount points.
+BOARD_ROOT_EXTRA_FOLDERS += firmware tombstones
+BOARD_ROOT_EXTRA_SYMLINKS := $(filter-out /data/tombstones:/tombstones,$(BOARD_ROOT_EXTRA_SYMLINKS))
+BOARD_SEPOLICY_M4DEFS += target_exynos4_partition_layout=i9305
+
 LOCAL_PATH := device/samsung/i9305
 
 TARGET_SPECIFIC_HEADER_PATH += $(LOCAL_PATH)/include
@@ -69,6 +74,9 @@ endif
 BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/i9305/selinux/vendor
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/samsung/i9305/selinux/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/i9305/selinux/private
+
+# Complete block images already include the first-stage mount directories.
+TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/i9305/releasetools
 
 # Keep the new controller interface policy scoped to I9305.
 BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/i9305/selinux/dt2w/vendor
