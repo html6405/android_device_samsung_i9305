@@ -12,3 +12,6 @@ on property:sys.boot_completed=1
     mkdir /data/vendor/i9305-apn/shared_prefs 0750 radio radio
     mount none /data/user_de/0/com.android.providers.telephony/databases /data/vendor/i9305-apn/databases bind wait
     mount none /data/user_de/0/com.android.providers.telephony/shared_prefs /data/vendor/i9305-apn/shared_prefs bind wait
+    # Sequence gate: publish only after both existing bind-mount actions ran.
+    # This records action completion, not a new independent mount verification.
+    setprop sys.exynos4.modem.apn_staged true

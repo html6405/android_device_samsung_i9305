@@ -82,3 +82,8 @@ TARGET_RELEASETOOLS_EXTENSIONS := device/samsung/i9305/releasetools
 
 # Keep the new controller interface policy scoped to I9305.
 BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/i9305/selinux/dt2w/vendor
+
+# Shared modem observer is opt-in and keeps public property types visible to RIL.
+SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/samsung/smdk4412-qcom-common/selinux/modem-transport/public
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/smdk4412-qcom-common/selinux/modem-transport/private
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/smdk4412-qcom-common/selinux/modem-transport/vendor

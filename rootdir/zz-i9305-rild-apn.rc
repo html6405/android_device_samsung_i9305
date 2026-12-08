@@ -1,0 +1,8 @@
+# Keep standard RIL credentials; the shared observer owns gated starts.
+service vendor.ril-daemon /vendor/bin/hw/exynos4-rild-gate
+    override
+    class main
+    user radio
+    group radio cache inet misc audio log readproc wakelock
+    capabilities BLOCK_SUSPEND NET_ADMIN NET_RAW
+    disabled
