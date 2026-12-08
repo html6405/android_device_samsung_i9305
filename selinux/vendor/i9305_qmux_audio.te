@@ -1,0 +1,8 @@
+# Qualcomm CSD uses its own QMUX endpoint for voice audio.
+type i9305_qmux_audio_socket, file_type;
+allow qmuxd i9305_qmux_audio_socket:dir rw_dir_perms;
+allow qmuxd i9305_qmux_audio_socket:sock_file create_file_perms;
+allow hal_audio_default i9305_qmux_audio_socket:dir rw_dir_perms;
+allow hal_audio_default i9305_qmux_audio_socket:sock_file create_file_perms;
+allow hal_audio_default qmuxd:unix_stream_socket connectto;
+allow hal_audio_default self:socket create;
