@@ -395,4 +395,8 @@
          Must be in the range specified by minimum and maximum. -->
     <integer name="config_screenBrightnessSettingDefault">102</integer>
 
+    <!-- MAX77693 DeskDock state 1 is an analog media dock (LE_DESK). -->
+    <string name="config_legacyDockStatePath" translatable="false">/sys/devices/virtual/switch/dock/state</string>
+    <integer name="config_legacyDockDeskState">3</integer>
+
 </resources>
