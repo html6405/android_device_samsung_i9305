@@ -75,6 +75,7 @@
 
 # Tombstones
 /tombstones(/.*)?                                                u:object_r:tombstone_data_file:s0
+/tombstones/qcks(/.*)?                                           u:object_r:i9305_qcks_staging_file:s0
 
 # Sec-ril
 /efs/FactoryApp/keystr                                           u:object_r:efs_file:s0
@@ -107,5 +108,5 @@
 
 
 # Light
-/tombstones/qcks(/.*)?                                           u:object_r:i9305_qcks_staging_file:s0
+/dev/alarm                                                       u:object_r:i9305_alarm_device:s0
 /data/vendor/i9305-apn(/.*)?                                     u:object_r:i9305_apn_mount_dir:s0

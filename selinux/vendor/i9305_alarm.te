@@ -1,0 +1,4 @@
+# Restrict the legacy RIL alarm ioctl to its device node and command.
+type i9305_alarm_device, dev_type;
+allow rild i9305_alarm_device:chr_file { getattr open read write ioctl };
+allowxperm rild i9305_alarm_device:chr_file ioctl 0x6134;
