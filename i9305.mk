@@ -92,3 +92,10 @@ $(call inherit-product, vendor/samsung/i9305/i9305-vendor.mk)
 
 # Vendor properties
 -include $(LOCAL_PATH)/vendor_prop.mk
+# I9305-only Melfas DT2W; other models retain their existing power backend.
+PRODUCT_PACKAGES += power.i9305dt2w
+PRODUCT_VENDOR_PROPERTIES += ro.hardware.power=i9305dt2w
+DEVICE_PACKAGE_OVERLAYS += device/samsung/i9305/overlay-dt2w
+PRODUCT_COPY_FILES += \
+    device/samsung/i9305/configs/i9305-dt2w.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/i9305-dt2w.rc \
+    device/samsung/i9305/configs/sec_touchscreen.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/sec_touchscreen.kl

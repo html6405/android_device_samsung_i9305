@@ -69,3 +69,6 @@ endif
 BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/i9305/selinux/vendor
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/samsung/i9305/selinux/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/i9305/selinux/private
+
+# Keep the new controller interface policy scoped to I9305.
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/i9305/selinux/dt2w/vendor
