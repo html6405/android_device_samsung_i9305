@@ -89,7 +89,7 @@ PRODUCT_COPY_FILES += \
 $(call inherit-product, $(LOCAL_PATH)/phone-xhdpi-2048-dalvik-heap.mk)
 
 # Include device blobs first
-$(call inherit-product, vendor/samsung/i9305/i9305-vendor.mk)
+$(call inherit-product, device/samsung/i9305/vendor_compat.mk)
 
 # Vendor properties
 -include $(LOCAL_PATH)/vendor_prop.mk

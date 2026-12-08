@@ -70,8 +70,6 @@ on post-fs-data
 
 # Telephony
     chmod 0666 /proc/cmdline
-    symlink /data/user_de/0/com.android.providers.telephony/databases /data/data/com.android.providers.telephony/databases
-    symlink /data/user_de/0/com.android.providers.telephony/shared_prefs /data/data/com.android.providers.telephony/shared_prefs
 
 # wifi
     write /data/.cid.info 0

@@ -108,3 +108,4 @@
 
 # Light
 /tombstones/qcks(/.*)?                                           u:object_r:i9305_qcks_staging_file:s0
+/data/vendor/i9305-apn(/.*)?                                     u:object_r:i9305_apn_mount_dir:s0

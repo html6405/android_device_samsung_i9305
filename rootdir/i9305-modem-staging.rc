@@ -4,3 +4,11 @@ on post-fs-data
     mkdir /tombstones/qcks 0770 system radio
     mkdir /tombstones/qcks/modem-dump 0770 system radio
     restorecon_recursive /tombstones/qcks
+
+# TelephonyProvider's database and preferences live in device-encrypted storage.
+on property:sys.boot_completed=1
+    mkdir /data/vendor/i9305-apn 0750 radio radio
+    mkdir /data/vendor/i9305-apn/databases 0750 radio radio
+    mkdir /data/vendor/i9305-apn/shared_prefs 0750 radio radio
+    mount none /data/user_de/0/com.android.providers.telephony/databases /data/vendor/i9305-apn/databases bind wait
+    mount none /data/user_de/0/com.android.providers.telephony/shared_prefs /data/vendor/i9305-apn/shared_prefs bind wait
