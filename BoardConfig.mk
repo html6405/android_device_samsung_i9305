@@ -71,6 +71,8 @@ TARGET_INIT_VENDOR_LIB := libinit_i9305
 endif
 
 # Selinux
+BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/smdk4412-qcom-common/selinux/vendor
+SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/smdk4412-qcom-common/selinux/private
 BOARD_VENDOR_SEPOLICY_DIRS += device/samsung/i9305/selinux/vendor
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += device/samsung/i9305/selinux/public
 SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += device/samsung/i9305/selinux/private

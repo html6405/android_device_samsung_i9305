@@ -1,1 +1,0 @@
-allow init firmware_exynos:dir { read open };

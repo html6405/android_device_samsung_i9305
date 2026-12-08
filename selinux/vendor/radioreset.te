@@ -1,7 +1,6 @@
 type radioreset, domain;
 type radioreset_exec, exec_type, file_type;
 
-permissive radioreset;
 
 allow radioreset ctl_rildaemon_prop:property_service set;
 allow radioreset init:unix_stream_socket connectto;
