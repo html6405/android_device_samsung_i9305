@@ -1,0 +1,15 @@
+# QCKS resolves the named modem partitions and writes Sahara dumps to staging.
+allow kickstart radio_device:dir search;
+allow kickstart radio_device:lnk_file { getattr read };
+allow kickstart block_device:lnk_file { getattr read };
+
+type i9305_qcks_staging_file, file_type, data_file_type;
+allow kickstart i9305_qcks_staging_file:dir rw_dir_perms;
+allow kickstart i9305_qcks_staging_file:file create_file_perms;
+allow kickstart tombstones_device_file:dir search;
+
+# The board supplies a real mount directory in place of the shared symlink.
+allow init tombstones_device_file:dir mounton;
+
+# Init adjusts only the named modem EFS nodes before QCKS drops privileges.
+allow init efs_boot_dev:blk_file setattr;

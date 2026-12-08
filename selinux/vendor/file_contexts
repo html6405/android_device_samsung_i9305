@@ -107,3 +107,4 @@
 
 
 # Light
+/tombstones/qcks(/.*)?                                           u:object_r:i9305_qcks_staging_file:s0

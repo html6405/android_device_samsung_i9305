@@ -1,0 +1,6 @@
+# Run in init so layouts from older ROMs can be relabeled before QCKS starts.
+on post-fs-data
+    restorecon /tombstones
+    mkdir /tombstones/qcks 0770 system radio
+    mkdir /tombstones/qcks/modem-dump 0770 system radio
+    restorecon_recursive /tombstones/qcks
